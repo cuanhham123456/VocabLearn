@@ -1,0 +1,96 @@
+@model SV22T1020641.Models.Vocabulary.Vocabulary
+@{
+    ViewData["Title"] = Model.Word;
+    var progress = ViewBag.Progress as SV22T1020641.Models.Learning.LearningProgress;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-book"></i> @Model.Word</h4>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <h1 class="display-4">@Model.Word</h1>
+                    <p class="lead text-muted">@Model.Pronunciation</p>
+                    <span class="badge bg-secondary">@Model.PartOfSpeech</span>
+                </div>
+
+                <hr />
+
+                <div class="mb-4">
+                    <h5 class="text-primary"><i class="fas fa-language"></i> Nghĩa</h5>
+                    <p class="fs-5">@Model.Meaning</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="text-primary"><i class="fas fa-info-circle"></i> Định nghĩa</h5>
+                    <p>@Model.Definition</p>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.ExampleSentence))
+                {
+                    <div class="mb-4">
+                        <h5 class="text-primary"><i class="fas fa-comment"></i> Ví dụ</h5>
+                        <div class="p-3 bg-light rounded">
+                            <p class="mb-1"><em>"@Model.ExampleSentence"</em></p>
+                            <p class="text-muted mb-0">@Model.ExampleTranslation</p>
+                        </div>
+                    </div>
+                }
+
+                <div class="mb-4">
+                    <h5 class="text-primary"><i class="fas fa-folder"></i> Chủ đề</h5>
+                    <span class="badge bg-info">@Model.CategoryName</span>
+                </div>
+
+                @if (progress != null)
+                {
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-chart-line"></i> Tiến độ của bạn</h6>
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <strong>@progress.ReviewCount</strong><br />
+                                <small>Lần ôn</small>
+                            </div>
+                            <div class="col-4">
+                                <strong class="text-success">@progress.CorrectCount</strong><br />
+                                <small>Đúng</small>
+                            </div>
+                            <div class="col-4">
+                                <strong class="text-danger">@progress.WrongCount</strong><br />
+                                <small>Sai</small>
+                            </div>
+                        </div>
+                        @if (progress.IsMastered)
+                        {
+                            <div class="mt-2 text-success"><i class="fas fa-check-circle"></i> Đã thuộc từ này!</div>
+                        }
+                    </div>
+                }
+
+                @if (ViewBag.CustomerId != null)
+                {
+                    <div class="mb-3">
+                        <h6 class="text-primary"><i class="fas fa-star"></i> Đánh dấu mức độ khó:</h6>
+                        <button onclick="setDifficulty(1, @Model.VocabularyID)" class="btn btn-outline-success btn-sm">
+                            <i class="fas fa-smile"></i> Dễ
+                        </button>
+                        <button onclick="setDifficulty(2, @Model.VocabularyID)" class="btn btn-outline-warning btn-sm">
+                            <i class="fas fa-meh"></i> Trung bình
+                        </button>
+                        <button onclick="setDifficulty(3, @Model.VocabularyID)" class="btn btn-outline-danger btn-sm">
+                            <i class="fas fa-frown"></i> Khó
+                        </button>
+                    </div>
+                }
+            </div>
+            <div class="card-footer">
+                <a href="/Vocabulary/Index" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left"></i> Quay lại
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

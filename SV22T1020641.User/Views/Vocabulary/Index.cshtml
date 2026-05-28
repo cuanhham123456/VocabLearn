@@ -1,0 +1,77 @@
+@model SV22T1020641.Models.Common.PagedResult<SV22T1020641.Models.Vocabulary.Vocabulary>
+@{
+    ViewData["Title"] = "Từ vựng";
+    var categories = ViewBag.Categories as List<SV22T1020641.Models.Vocabulary.VocabularyCategory> ?? new();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-book text-primary"></i> Từ vựng</h2>
+    <a href="/Flashcard/Index" class="btn btn-primary">
+        <i class="fas fa-clone"></i> Học Flashcard
+    </a>
+</div>
+
+<form method="get" action="/Vocabulary/Index" class="row mb-4">
+    <div class="col-md-4">
+        <div class="input-group">
+            <input type="text" name="searchValue" value="@Context.Request.Query["searchValue"]" class="form-control" placeholder="Tìm kiếm từ vựng..." />
+            <button type="submit" class="btn btn-outline-primary"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <select name="categoryId" class="form-select" onchange="this.form.submit()">
+            <option value="0">Tất cả chủ đề</option>
+            @foreach (var cat in categories)
+            {
+                <option value="@cat.CategoryID" selected="@(ViewBag.CategoryID == cat.CategoryID ? "selected" : null)">@cat.CategoryName</option>
+            }
+        </select>
+    </div>
+</form>
+
+<div class="row">
+    @foreach (var item in Model.DataItems)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="vocab-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <span class="word">@item.Word</span>
+                        <span class="pronunciation ms-2">@item.Pronunciation</span>
+                    </div>
+                    <span class="badge bg-secondary">@item.PartOfSpeech</span>
+                </div>
+                <div class="meaning mt-2">@item.Meaning</div>
+                <div class="mt-2">
+                    <span class="badge @(item.DifficultyLevel == 1 ? "bg-success" : item.DifficultyLevel == 2 ? "bg-warning text-dark" : "bg-danger")">
+                        @(item.DifficultyLevel == 1 ? "Dễ" : item.DifficultyLevel == 2 ? "TB" : "Khó")
+                    </span>
+                    <a href="/Vocabulary/Detail/@item.VocabularyID" class="btn btn-sm btn-outline-primary float-end">
+                        <i class="fas fa-eye"></i> Chi tiết
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (Model.PageCount > 1)
+{
+    <nav class="pagination-container">
+        <ul class="pagination justify-content-center">
+            @foreach (var p in Model.GetDisplayPages())
+            {
+                if (p.IsEllipsis)
+                {
+                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                }
+                else
+                {
+                    <li class="page-item @(p.IsCurrent ? "active" : "")">
+                        <a class="page-link" href="/Vocabulary/Index?page=@p.Page&searchValue=@Context.Request.Query["searchValue"]&categoryId=@ViewBag.CategoryID">@p.Page</a>
+                    </li>
+                }
+            }
+        </ul>
+    </nav>
+}

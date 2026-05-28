@@ -1,0 +1,305 @@
+/* User Site Styles */
+body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar */
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 60px 0;
+    border-radius: 15px;
+    margin-bottom: 40px;
+}
+
+.hero-section h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* Category Cards */
+.category-card {
+    border: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+
+.category-card .card-body {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.category-card .icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: #667eea;
+}
+
+.category-card h5 {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Flashcard Styles */
+.flashcard-container {
+    perspective: 1000px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.flashcard {
+    position: relative;
+    width: 100%;
+    min-height: 350px;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    cursor: pointer;
+}
+
+.flashcard.flipped {
+    transform: rotateY(180deg);
+}
+
+.flashcard-face {
+    position: absolute;
+    width: 100%;
+    min-height: 350px;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.flashcard-front {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.flashcard-back {
+    background: white;
+    color: #333;
+    transform: rotateY(180deg);
+}
+
+.flashcard-word {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.flashcard-pronunciation {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 15px;
+}
+
+.flashcard-type {
+    font-size: 0.9rem;
+    padding: 5px 15px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.2);
+}
+
+.flashcard-meaning {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #667eea;
+    margin-bottom: 15px;
+}
+
+.flashcard-definition {
+    font-size: 1rem;
+    color: #666;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.flashcard-example {
+    font-style: italic;
+    color: #888;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+/* Quiz Styles */
+.quiz-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+}
+
+.quiz-option:hover {
+    border-color: #667eea;
+    background: #f0f2ff;
+}
+
+.quiz-option.selected-correct {
+    border-color: #28a745;
+    background: #d4edda;
+}
+
+.quiz-option.selected-wrong {
+    border-color: #dc3545;
+    background: #f8d7da;
+}
+
+.quiz-option.correct-answer {
+    border-color: #28a745;
+    background: #d4edda;
+}
+
+/* Progress Circle */
+.progress-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 auto 15px;
+    position: relative;
+}
+
+.progress-circle::before {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: white;
+}
+
+.progress-circle span {
+    position: relative;
+    z-index: 1;
+}
+
+/* Difficulty Level */
+.difficulty-easy { color: #28a745; }
+.difficulty-medium { color: #ffc107; }
+.difficulty-hard { color: #dc3545; }
+
+/* Stats Card */
+.stats-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.stats-card:hover {
+    transform: translateY(-3px);
+}
+
+.stats-card .stats-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.stats-card .stats-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.stats-card .stats-label {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* Vocabulary List */
+.vocab-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    transition: all 0.2s;
+    margin-bottom: 15px;
+}
+
+.vocab-card:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,.1);
+}
+
+.vocab-card .word {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.vocab-card .pronunciation {
+    color: #888;
+    font-style: italic;
+}
+
+.vocab-card .meaning {
+    color: #667eea;
+    font-weight: 500;
+}
+
+/* Login/Register */
+.auth-container {
+    max-width: 450px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.1);
+    padding: 40px;
+}
+
+.auth-container h3 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Pagination */
+.pagination-container {
+    margin-top: 30px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+    .flashcard {
+        min-height: 280px;
+    }
+    .flashcard-word {
+        font-size: 1.8rem;
+    }
+}

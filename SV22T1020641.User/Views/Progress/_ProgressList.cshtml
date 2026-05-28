@@ -1,0 +1,61 @@
+﻿@model PagedResult<LearningProgress>
+
+@{
+    var totalPages = Model == null ? 0 : (int)Math.Ceiling((double)Model.RowCount / Model.PageSize);
+}
+
+@if (Model == null || !Model.DataItems.Any())
+{
+    <p class="text-muted text-center">Chưa có dữ liệu tiến độ. Hãy bắt đầu học!</p>
+}
+else
+{
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Từ vựng</th>
+                <th>Nghĩa</th>
+                <th>Lần ôn</th>
+                <th>Đúng/Sai</th>
+                <th>Tỷ lệ</th>
+                <th>Trạng thái</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.DataItems)
+            {
+                <tr>
+                    <td><strong>@item.Word</strong></td>
+                    <td>@item.Meaning</td>
+                    <td>@item.ReviewCount</td>
+                    <td><span class="text-success">@item.CorrectCount</span> / <span class="text-danger">@item.WrongCount</span></td>
+                    <td>@item.AccuracyRate%</td>
+                    <td>
+                        @if (item.IsMastered)
+                        {
+                            <span class="badge bg-success"><i class="fas fa-check"></i> Đã thuộc</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Đang học</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @* Pagination *@
+    @if (totalPages > 1)
+    {
+        <nav aria-label="Progress pages">
+            <ul class="pagination justify-content-center">
+                @for (int i = 1; i <= totalPages; i++)
+                {
+                    var active = i == Model.Page ? "active" : "";
+                    <li class="page-item @(active)"><a href="#" class="page-link progress-page-link" data-page="@i">@i</a></li>
+                }
+            </ul>
+        </nav>
+    }
+}

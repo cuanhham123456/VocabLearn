@@ -1,0 +1,12 @@
+D:\Test\Kimi\Real\SV22T1020641.Models\bin\Debug\net8.0\SV22T1020641.Models.deps.json
+D:\Test\Kimi\Real\SV22T1020641.Models\bin\Debug\net8.0\SV22T1020641.Models.dll
+D:\Test\Kimi\Real\SV22T1020641.Models\bin\Debug\net8.0\SV22T1020641.Models.pdb
+D:\Test\Kimi\Real\SV22T1020641.Models\obj\Debug\net8.0\SV22T1020641.Models.csproj.AssemblyReference.cache
+D:\Test\Kimi\Real\SV22T1020641.Models\obj\Debug\net8.0\SV22T1020641.Models.GeneratedMSBuildEditorConfig.editorconfig
+D:\Test\Kimi\Real\SV22T1020641.Models\obj\Debug\net8.0\SV22T1020641.Models.AssemblyInfoInputs.cache
+D:\Test\Kimi\Real\SV22T1020641.Models\obj\Debug\net8.0\SV22T1020641.Models.AssemblyInfo.cs
+D:\Test\Kimi\Real\SV22T1020641.Models\obj\Debug\net8.0\SV22T1020641.Models.csproj.CoreCompileInputs.cache
+D:\Test\Kimi\Real\SV22T1020641.Models\obj\Debug\net8.0\SV22T1020641.Models.dll
+D:\Test\Kimi\Real\SV22T1020641.Models\obj\Debug\net8.0\refint\SV22T1020641.Models.dll
+D:\Test\Kimi\Real\SV22T1020641.Models\obj\Debug\net8.0\SV22T1020641.Models.pdb
+D:\Test\Kimi\Real\SV22T1020641.Models\obj\Debug\net8.0\ref\SV22T1020641.Models.dll

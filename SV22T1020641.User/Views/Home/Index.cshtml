@@ -1,0 +1,66 @@
+@model List<VocabularyCategory>
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="hero-section text-center">
+    <div class="container">
+        <h1><i class="fas fa-graduation-cap"></i> Học Từ Vựng Tiếng Anh</h1>
+        <p class="lead">Cách hiệu quả nhất để mở rộng vốn từ vựng của bạn</p>
+        <div class="mt-4">
+            <a href="~/Flashcard/Index" class="btn btn-light btn-lg me-3">
+                <i class="fas fa-clone"></i> Học Flashcard
+            </a>
+            <a href="~/Quiz/Index" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-question-circle"></i> Làm Quiz
+            </a>
+        </div>
+    </div>
+</div>
+
+<h3 class="mb-4"><i class="fas fa-folder-open text-primary"></i> Chọn chủ đề để học</h3>
+
+<div class="row">
+    @foreach (var cat in Model)
+    {
+        <div class="col-md-3 col-sm-6 mb-4">
+            <a href="~/Vocabulary/Index?categoryId=@cat.CategoryID" class="text-decoration-none">
+                <div class="card category-card h-100">
+                    <div class="card-body">
+                        <div class="icon"><i class="fas @cat.Icon"></i></div>
+                        <h5>@cat.CategoryName</h5>
+                        <p class="text-muted small">@cat.Description</p>
+                        <span class="badge bg-primary">@cat.WordCount từ</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4 mb-4">
+        <div class="card text-center p-4 h-100">
+            <i class="fas fa-clone fa-3x text-primary mb-3"></i>
+            <h5>Flashcard</h5>
+            <p class="text-muted">Học từ vựng bằng thẻ ghi nhớ với hiệu ứng lật thẻ</p>
+            <a href="~/Flashcard/Index" class="btn btn-primary">Bắt đầu học</a>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-center p-4 h-100">
+            <i class="fas fa-question-circle fa-3x text-success mb-3"></i>
+            <h5>Quiz Trắc nghiệm</h5>
+            <p class="text-muted">Kiểm tra kiến thức với các câu hỏi trắc nghiệm</p>
+            <a href="~/Quiz/Index" class="btn btn-success">Làm Quiz</a>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-center p-4 h-100">
+            <i class="fas fa-chart-line fa-3x text-warning mb-3"></i>
+            <h5>Theo dõi tiến độ</h5>
+            <p class="text-muted">Xem thống kê học tập và từ cần ôn tập</p>
+            <a href="~/Progress/Index" class="btn btn-warning text-white">Xem tiến độ</a>
+        </div>
+    </div>
+</div>

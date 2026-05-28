@@ -1,0 +1,116 @@
+@model AdminDashboardStatistics
+@{
+    ViewData["Title"] = "Tổng quan";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-tachometer-alt text-primary"></i> Tổng quan hệ thống</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card dashboard-card bg-primary text-white">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title">Ngưới học</h6>
+                    <p class="number">@Model.TotalCustomers</p>
+                </div>
+                <div class="icon"><i class="fas fa-users"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card dashboard-card bg-success text-white">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title">Từ vựng</h6>
+                    <p class="number">@Model.TotalVocabularies</p>
+                </div>
+                <div class="icon"><i class="fas fa-book"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card dashboard-card bg-info text-white">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title">Flashcard</h6>
+                    <p class="number">@Model.TotalFlashcards</p>
+                </div>
+                <div class="icon"><i class="fas fa-clone"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card dashboard-card bg-warning text-dark">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title">Câu hỏi Quiz</h6>
+                    <p class="number">@Model.TotalQuizzes</p>
+                </div>
+                <div class="icon"><i class="fas fa-question-circle"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card dashboard-card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-chart-pie text-primary"></i> Thống kê học tập</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Tổng số lần làm quiz:</span>
+                    <strong>@Model.TotalQuizAttempts</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Tổng số từ đã học:</span>
+                    <strong>@Model.TotalWordsLearned</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Tỷ lệ đúng trung bình:</span>
+                    <strong class="text-success">@Model.AverageCorrectRate%</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Ngưới học mới tháng này:</span>
+                    <strong class="text-primary">@Model.NewCustomersThisMonth</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span>Số chủ đề:</span>
+                    <strong>@Model.TotalCategories</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card dashboard-card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-trophy text-warning"></i> Top chủ đề được học nhiều</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.TopCategories.Any())
+                {
+                    @foreach (var cat in Model.TopCategories)
+                    {
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span>@cat.CategoryName</span>
+                            <div>
+                                <span class="badge bg-primary">@cat.WordsLearned từ</span>
+                                <span class="badge bg-success">@cat.CorrectRate% đúng</span>
+                            </div>
+                        </div>
+                        <div class="progress mb-3" style="height: 8px;">
+                            <div class="progress-bar" style="width: @(cat.ProgressPercent)%"></div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted text-center">Chưa có dữ liệu học tập</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

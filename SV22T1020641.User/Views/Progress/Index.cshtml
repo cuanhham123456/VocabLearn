@@ -1,0 +1,129 @@
+@model PagedResult<LearningProgress>
+@{
+    ViewData["Title"] = "Tiến độ học tập";
+    var stats = ViewBag.Statistics as Statistics;
+    var categoryStats = ViewBag.CategoryStatistics as List<CategoryStatistics> ?? new();
+    var recentHistoryPaged = ViewBag.RecentHistoryPaged as PagedResult<LearningHistory> ?? new();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-chart-line text-primary"></i> Tiến độ học tập</h2>
+    <a href="/Progress/Review" class="btn btn-warning">
+        <i class="fas fa-redo"></i> Ôn tập ngay
+    </a>
+</div>
+
+@if (stats != null)
+{
+    <div class="row mb-5">
+        <div class="col-md-3 mb-3">
+            <div class="stats-card">
+                <div class="stats-icon text-primary"><i class="fas fa-book"></i></div>
+                <div class="stats-number">@stats.TotalWordsLearned</div>
+                <div class="stats-label">Từ đã học</div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="stats-card">
+                <div class="stats-icon text-success"><i class="fas fa-check-circle"></i></div>
+                <div class="stats-number">@stats.TotalWordsMastered</div>
+                <div class="stats-label">Từ đã thuộc</div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="stats-card">
+                <div class="stats-icon text-info"><i class="fas fa-percentage"></i></div>
+                <div class="stats-number">@stats.CorrectRate%</div>
+                <div class="stats-label">Tỷ lệ đúng</div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="stats-card">
+                <div class="stats-icon text-warning"><i class="fas fa-question-circle"></i></div>
+                <div class="stats-number">@stats.TotalQuizQuestions</div>
+                <div class="stats-label">Câu đã làm</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-folder text-primary"></i> Tiến độ theo chủ đề</h5>
+                </div>
+                <div class="card-body">
+                    @if (categoryStats.Any())
+                    {
+                        @foreach (var cat in categoryStats)
+                        {
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>@cat.CategoryName</span>
+                                    <small>@cat.WordsLearned/@cat.TotalWords từ</small>
+                                </div>
+                                <div class="progress" style="height: 10px;">
+                                    <div class="progress-bar" style="width: @(cat.ProgressPercent)%"></div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center">Chưa có dữ liệu</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-history text-info"></i> Hoạt động gần đây</h5>
+                </div>
+                <div class="card-body" id="recent-history-container">
+                    @Html.Partial("_RecentHistory", recentHistoryPaged)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-white">
+            <h5 class="mb-0"><i class="fas fa-list text-primary"></i> Chi tiết tiến độ</h5>
+        </div>
+        <div class="card-body" id="progress-list-container">
+            @Html.Partial("_ProgressList", Model)
+        </div>
+    </div>
+}
+else
+{
+    <div class="text-center py-5">
+        <i class="fas fa-user-lock fa-4x text-muted mb-3"></i>
+        <h4 class="text-muted">Vui lòng đăng nhập để xem tiến độ</h4>
+        <a href="/Account/Login" class="btn btn-primary mt-3">Đăng nhập</a>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        // Replace recent history partial only
+        $(document).on('click', '.history-page-link', function (e) {
+            e.preventDefault();
+            var page = $(this).data('page') || 1;
+            $.get('/Progress/RecentHistory', { page: page }, function (html) {
+                $('#recent-history-container').html(html);
+            });
+        });
+
+        // Replace progress list partial only
+        $(document).on('click', '.progress-page-link', function (e) {
+            e.preventDefault();
+            var page = $(this).data('page') || 1;
+            $.get('/Progress/ProgressList', { page: page }, function (html) {
+                $('#progress-list-container').html(html);
+            });
+        });
+    </script>
+}

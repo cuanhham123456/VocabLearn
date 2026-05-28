@@ -1,0 +1,15 @@
+D:\Test\Kimi\Real\SV22T1020641.DataLayers\bin\Debug\net8.0\SV22T1020641.DataLayers.deps.json
+D:\Test\Kimi\Real\SV22T1020641.DataLayers\bin\Debug\net8.0\SV22T1020641.DataLayers.dll
+D:\Test\Kimi\Real\SV22T1020641.DataLayers\bin\Debug\net8.0\SV22T1020641.DataLayers.pdb
+D:\Test\Kimi\Real\SV22T1020641.DataLayers\bin\Debug\net8.0\SV22T1020641.Models.dll
+D:\Test\Kimi\Real\SV22T1020641.DataLayers\bin\Debug\net8.0\SV22T1020641.Models.pdb
+D:\Test\Kimi\Real\SV22T1020641.DataLayers\obj\Debug\net8.0\SV22T1020641.DataLayers.csproj.AssemblyReference.cache
+D:\Test\Kimi\Real\SV22T1020641.DataLayers\obj\Debug\net8.0\SV22T1020641.DataLayers.GeneratedMSBuildEditorConfig.editorconfig
+D:\Test\Kimi\Real\SV22T1020641.DataLayers\obj\Debug\net8.0\SV22T1020641.DataLayers.AssemblyInfoInputs.cache
+D:\Test\Kimi\Real\SV22T1020641.DataLayers\obj\Debug\net8.0\SV22T1020641.DataLayers.AssemblyInfo.cs
+D:\Test\Kimi\Real\SV22T1020641.DataLayers\obj\Debug\net8.0\SV22T1020641.DataLayers.csproj.CoreCompileInputs.cache
+D:\Test\Kimi\Real\SV22T1020641.DataLayers\obj\Debug\net8.0\SV22T102.BAF69048.Up2Date
+D:\Test\Kimi\Real\SV22T1020641.DataLayers\obj\Debug\net8.0\SV22T1020641.DataLayers.dll
+D:\Test\Kimi\Real\SV22T1020641.DataLayers\obj\Debug\net8.0\refint\SV22T1020641.DataLayers.dll
+D:\Test\Kimi\Real\SV22T1020641.DataLayers\obj\Debug\net8.0\SV22T1020641.DataLayers.pdb
+D:\Test\Kimi\Real\SV22T1020641.DataLayers\obj\Debug\net8.0\ref\SV22T1020641.DataLayers.dll

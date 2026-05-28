@@ -1,0 +1,56 @@
+﻿@model List<LearningProgress>
+
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="fas fa-redo text-warning"></i> Danh sách từ cần ôn tập</h5>
+        <a href="/Progress/Review" class="btn btn-sm btn-primary">Bắt đầu ôn tập</a>
+    </div>
+
+    <div class="card-body">
+        @if (Model == null || !Model.Any())
+        {
+            <p class="text-muted text-center">Không có từ cần ôn tập</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Từ vựng</th>
+                            <th>Nghĩa</th>
+                            <th>Lần ôn</th>
+                            <th>Đúng/Sai</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td><strong>@item.Word</strong></td>
+                                <td>@item.Meaning</td>
+                                <td>@item.ReviewCount</td>
+                                <td>
+                                    <span class="text-success">@item.CorrectCount</span>
+                                    /
+                                    <span class="text-danger">@item.WrongCount</span>
+                                </td>
+                                <td>
+                                    @if (item.IsMastered)
+                                    {
+                                        <span class="badge bg-success"><i class="fas fa-check"></i> Đã thuộc</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">Đang học</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

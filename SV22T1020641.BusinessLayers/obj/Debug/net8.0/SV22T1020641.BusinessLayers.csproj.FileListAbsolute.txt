@@ -1,0 +1,17 @@
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\obj\Debug\net8.0\SV22T1020641.BusinessLayers.csproj.AssemblyReference.cache
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\obj\Debug\net8.0\SV22T1020641.BusinessLayers.GeneratedMSBuildEditorConfig.editorconfig
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\obj\Debug\net8.0\SV22T1020641.BusinessLayers.AssemblyInfoInputs.cache
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\obj\Debug\net8.0\SV22T1020641.BusinessLayers.AssemblyInfo.cs
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\obj\Debug\net8.0\SV22T1020641.BusinessLayers.csproj.CoreCompileInputs.cache
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\bin\Debug\net8.0\SV22T1020641.BusinessLayers.deps.json
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\bin\Debug\net8.0\SV22T1020641.BusinessLayers.dll
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\bin\Debug\net8.0\SV22T1020641.BusinessLayers.pdb
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\bin\Debug\net8.0\SV22T1020641.DataLayers.dll
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\bin\Debug\net8.0\SV22T1020641.Models.dll
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\bin\Debug\net8.0\SV22T1020641.DataLayers.pdb
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\bin\Debug\net8.0\SV22T1020641.Models.pdb
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\obj\Debug\net8.0\SV22T102.920F1ECB.Up2Date
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\obj\Debug\net8.0\SV22T1020641.BusinessLayers.dll
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\obj\Debug\net8.0\refint\SV22T1020641.BusinessLayers.dll
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\obj\Debug\net8.0\SV22T1020641.BusinessLayers.pdb
+D:\Test\Kimi\Real\SV22T1020641.BusinessLayers\obj\Debug\net8.0\ref\SV22T1020641.BusinessLayers.dll

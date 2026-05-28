@@ -1,0 +1,290 @@
+@model List<Quiz>
+@{
+    ViewData["Title"] = "Quiz";
+    var categories = ViewBag.Categories as List<VocabularyCategory> ?? new();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-question-circle text-success"></i> Quiz Trắc nghiệm</h2>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" id="resultAlert">
+        <i class="fas fa-trophy"></i> @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<form method="get" action="~/Quiz/Index" class="row mb-4">
+    <div class="col-md-3">
+        <select name="categoryId" class="form-select" onchange="this.form.submit()">
+            <option value="0">Tất cả chủ đề</option>
+            @foreach (var cat in categories)
+            {
+                <option value="@cat.CategoryID" selected="@(ViewBag.CategoryID == cat.CategoryID ? "selected" : null)">@cat.CategoryName</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="difficultyLevel" class="form-select" onchange="this.form.submit()">
+            <option value="0">Tất cả độ khó</option>
+            <option value="1" selected="@(ViewBag.DifficultyLevel == 1 ? "selected" : null)">Dễ</option>
+            <option value="2" selected="@(ViewBag.DifficultyLevel == 2 ? "selected" : null)">Trung bình</option>
+            <option value="3" selected="@(ViewBag.DifficultyLevel == 3 ? "selected" : null)">Khó</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="count" class="form-select" onchange="this.form.submit()">
+            <option value="5" selected="@(ViewBag.Count == 5 ? "selected" : null)">5 câu</option>
+            <option value="10" selected="@(ViewBag.Count == 10 ? "selected" : null)">10 câu</option>
+            <option value="20" selected="@(ViewBag.Count == 20 ? "selected" : null)">20 câu</option>
+        </select>
+    </div>
+</form>
+
+@if (Model.Count > 0)
+{
+    <form method="post" action="~/Quiz/Submit" id="quiz-form">
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var quiz = Model[i];
+            <div class="card mb-4 quiz-question" data-quiz-id="@quiz.QuizID" data-quiz-index="@i">
+                <div class="card-header bg-light">
+                    <div class="d-flex justify-content-between">
+                        <span class="fw-bold">Câu @(i + 1)/@Model.Count</span>
+                        @if (quiz.DifficultyLevel == 1)
+                        {
+                            <span class="badge badge-easy">Dễ</span>
+                        }
+                        else if (quiz.DifficultyLevel == 2)
+                        {
+                            <span class="badge badge-medium">TB</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-hard">Khó</span>
+                        }
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title mb-4">@quiz.QuestionText</h5>
+                    <div class="quiz-options">
+                        @foreach (var option in quiz.Options.OrderBy(o => o.DisplayOrder))
+                        {
+                            <label class="quiz-option" data-correct="@option.IsCorrect.ToString().ToLower()" data-option-id="@option.OptionID">
+                                <input type="radio" name="answers[@i].SelectedOptionId" value="@option.OptionID" class="d-none quiz-radio" required />
+                                <input type="hidden" name="answers[@i].QuizId" value="@quiz.QuizID" />
+                                @option.OptionText
+                            </label>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="text-center mb-5">
+            <button type="submit" class="btn btn-success btn-lg" id="submitBtn">
+                <i class="fas fa-paper-plane"></i> Nộp bài
+            </button>
+            <button type="button" class="btn btn-primary btn-lg d-none" id="retryBtn" onclick="location.reload()">
+                <i class="fas fa-redo"></i> Làm lại
+            </button>
+        </div>
+    </form>
+}
+else
+{
+    <div class="text-center py-5">
+        <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+        <h4 class="text-muted">Chưa có câu hỏi nào</h4>
+    </div>
+}
+
+<style>
+    .quiz-option {
+        display: block;
+        padding: 12px;
+        margin-bottom: 12px;
+        border: 2px solid #dee2e6;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .quiz-option:hover:not(.disabled) {
+        border-color: #0d6efd;
+        background-color: #f8f9fa;
+    }
+
+    /* Khi chọn đáp án - màu xanh dương */
+    .quiz-option.selected {
+        border-color: #0d6efd;
+        background-color: #e7f1ff;
+        color: #0d6efd;
+        font-weight: 500;
+    }
+
+    /* Hiển thị sau khi nộp bài */
+    .quiz-option.selected-correct {
+        background-color: #d4edda !important;
+        border-color: #28a745 !important;
+        color: #155724 !important;
+    }
+
+    .quiz-option.selected-correct::after {
+        content: " ✓";
+        color: #28a745;
+        font-weight: bold;
+        margin-left: 8px;
+    }
+
+    .quiz-option.selected-wrong {
+        background-color: #f8d7da !important;
+        border-color: #dc3545 !important;
+        color: #721c24 !important;
+    }
+
+    .quiz-option.selected-wrong::after {
+        content: " ✗";
+        color: #dc3545;
+        font-weight: bold;
+        margin-left: 8px;
+    }
+
+    .quiz-option.correct-answer {
+        background-color: #d4edda !important;
+        border-color: #28a745 !important;
+        color: #155724 !important;
+    }
+
+    .quiz-option.correct-answer::after {
+        content: " ✓ (Đáp án đúng)";
+        color: #28a745;
+        font-weight: bold;
+        margin-left: 8px;
+    }
+
+    .quiz-option.disabled {
+        pointer-events: none;
+        opacity: 0.9;
+        cursor: not-allowed;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        let isQuizSubmitted = false;
+
+        // Xử lý khi chọn đáp án
+        $(document).on('change', '.quiz-radio', function () {
+            // Chỉ cho phép chọn khi chưa nộp bài
+            if (isQuizSubmitted) {
+                return;
+            }
+
+            var $radio = $(this);
+            var $option = $radio.closest('.quiz-option');
+            var $container = $option.closest('.quiz-options');
+
+            // Loại bỏ class 'selected' từ các tùy chọn khác trong cùng câu hỏi
+            $container.find('.quiz-option').removeClass('selected');
+
+            // Thêm class 'selected' cho tùy chọn được chọn
+            $option.addClass('selected');
+        });
+
+        // Xử lý submit form
+        $('#quiz-form').on('submit', function (e) {
+            e.preventDefault();
+
+            // Collect answers
+            const answers = [];
+            
+            @for (int i = 0; i < Model?.Count; i++)
+            {
+                <text>
+                const selected@(i) = document.querySelector('input[name="answers[@i].SelectedOptionId"]:checked');
+                answers.push({
+                    quizId: @Model[i].QuizID,
+                    selectedOptionId: selected@(i)?.value ? parseInt(selected@(i).value) : 0,
+                    timeTaken: 0
+                });
+                </text>
+            }
+
+            console.log('Answers:', answers);
+
+            // Submit via AJAX
+            $.ajax({
+                type: 'POST',
+                url: '/Quiz/Submit',
+                data: JSON.stringify(answers),
+                contentType: 'application/json',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                success: function (response) {
+                    console.log('Response:', response);
+                    if (response.success) {
+                        isQuizSubmitted = true;
+                        showResults(answers);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error:', error);
+                    console.error('Response:', xhr.responseText);
+                }
+            });
+        });
+
+        function showResults(submittedAnswers) {
+            console.log('Showing results for:', submittedAnswers);
+
+            // Duyệt qua từng câu hỏi
+            submittedAnswers.forEach((answer, index) => {
+                const questionDiv = document.querySelector(`[data-quiz-id="${answer.quizId}"]`);
+                if (!questionDiv) {
+                    console.log('Question not found for quiz', answer.quizId);
+                    return;
+                }
+
+                const options = questionDiv.querySelectorAll('.quiz-option');
+                const correctOption = Array.from(options).find(opt => opt.dataset.correct === 'true');
+
+                console.log(`Quiz ${answer.quizId}:`, {
+                    selected: answer.selectedOptionId,
+                    correct: correctOption ? correctOption.dataset.optionId : 'none'
+                });
+
+                options.forEach(opt => {
+                    const optionId = parseInt(opt.dataset.optionId);
+
+                    // Loại bỏ class selected
+                    opt.classList.remove('selected');
+
+                    // Luôn hiển thị đáp án đúng
+                    if (opt.dataset.correct === 'true') {
+                        opt.classList.add('correct-answer');
+                    }
+                    // Hiển thị đáp án người dùng chọn (nếu sai)
+                    else if (optionId === answer.selectedOptionId && answer.selectedOptionId !== 0) {
+                        opt.classList.add('selected-wrong');
+                    }
+                });
+            });
+
+            // Disable all options
+            document.querySelectorAll('.quiz-option').forEach(label => {
+                label.classList.add('disabled');
+            });
+            document.querySelectorAll('.quiz-radio').forEach(input => {
+                input.disabled = true;
+            });
+
+            // Show retry button, hide submit button
+            document.getElementById('submitBtn').classList.add('d-none');
+            document.getElementById('retryBtn').classList.remove('d-none');
+        }
+    </script>
+}
