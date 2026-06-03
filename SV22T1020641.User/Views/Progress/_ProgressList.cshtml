@@ -45,16 +45,33 @@ else
         </tbody>
     </table>
 
-    @* Pagination *@
+    @* Pagination with ellipsis: "< 1 2 3 ... 12 >" *@
     @if (totalPages > 1)
     {
         <nav aria-label="Progress pages">
             <ul class="pagination justify-content-center">
-                @for (int i = 1; i <= totalPages; i++)
+                <li class="page-item @(Model.Page == 1 ? "disabled" : "")">
+                    <a href="#" class="page-link progress-page-link" data-page="@(Model.Page > 1 ? Model.Page - 1 : 1)">&lt;</a>
+                </li>
+
+                @* Use PagedResult helper to produce display pages with ellipsis if available *@
+                @foreach (var p in Model.GetDisplayPages())
                 {
-                    var active = i == Model.Page ? "active" : "";
-                    <li class="page-item @(active)"><a href="#" class="page-link progress-page-link" data-page="@i">@i</a></li>
+                    if (p.IsEllipsis)
+                    {
+                        <li class="page-item disabled"><span class="page-link">...</span></li>
+                    }
+                    else
+                    {
+                        <li class="page-item @(p.IsCurrent ? "active" : "")">
+                            <a href="#" class="page-link progress-page-link" data-page="@p.Page">@p.Page</a>
+                        </li>
+                    }
                 }
+
+                <li class="page-item @(Model.Page == Model.PageCount ? "disabled" : "")">
+                    <a href="#" class="page-link progress-page-link" data-page="@(Model.Page < Model.PageCount ? Model.Page + 1 : Model.PageCount)">&gt;</a>
+                </li>
             </ul>
         </nav>
     }

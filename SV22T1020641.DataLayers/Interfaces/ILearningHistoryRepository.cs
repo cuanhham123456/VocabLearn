@@ -16,7 +16,7 @@ namespace SV22T1020641.DataLayers.Interfaces
         Task<int> AddAsync(LearningHistory history);
 
         /// <summary>
-        /// Lấy lịch sử học tập của ngưới học
+        /// Lấy lịch sử học tập của người học
         /// </summary>
         /// <param name="customerId"></param>
         /// <param name="input"></param>

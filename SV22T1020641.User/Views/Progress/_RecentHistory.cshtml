@@ -1,6 +1,11 @@
 ﻿@model PagedResult<LearningHistory>
+@using System.Text.RegularExpressions
 
-@if (Model == null || !Model.DataItems.Any())
+@{
+    bool empty = Model == null || !Model.DataItems.Any();
+}
+
+@if (empty)
 {
     <p class="text-muted text-center">Chưa có hoạt động nào</p>
 }
@@ -9,27 +14,120 @@ else
     <ul class="list-group list-group-flush">
         @foreach (var h in Model.DataItems)
         {
+            string displayDetail;
+            if (h.ActivityType == "difficulty")
+            {
+                var detail = h.Detail ?? string.Empty;
+                var m = System.Text.RegularExpressions.Regex.Match(detail, @"\b([1-3])\b");
+                if (m.Success && int.TryParse(m.Groups[1].Value, out var lvl))
+                {
+                    var label = lvl == 1 ? "Dễ" : lvl == 2 ? "Trung bình" : "Khó";
+                    var word = string.IsNullOrEmpty(h.Word) ? "" : $"\"{h.Word}\"";
+                    displayDetail = $"Đánh giá từ {word} {label}";
+                }
+                else
+                {
+                    displayDetail = detail;
+                }
+            }
+            else if (h.ActivityType == "flashcard")
+            {
+                // Prefer a concise friendly sentence when possible:
+                // If history detail contains "Đã biết" or "Cần ôn" use word from h.Word to build sentence.
+                var detail = h.Detail ?? string.Empty;
+                var word = string.IsNullOrEmpty(h.Word) ? "" : $"\"{h.Word}\"";
+
+                if (detail.Contains("Đã biết", System.StringComparison.OrdinalIgnoreCase))
+                {
+                    displayDetail = $"Đánh giá từ {word} đã biết";
+                }
+                else if (detail.Contains("Cần ôn", System.StringComparison.OrdinalIgnoreCase))
+                {
+                    displayDetail = $"Đánh giá từ {word} cần ôn lại";
+                }
+                else
+                {
+                    // Fallback: if detail already friendly, show it; otherwise try to normalize common patterns
+                    displayDetail = detail;
+                }
+            }
+            else
+            {
+                displayDetail = h.Detail ?? string.Empty;
+            }
             <li class="list-group-item d-flex justify-content-between align-items-center">
                 <div>
                     <i class="fas @(h.ActivityType == "flashcard" ? "fa-clone text-primary" : h.ActivityType == "quiz" ? "fa-question-circle text-success" : "fa-star text-warning") me-2"></i>
-                    @h.Detail
+                    @displayDetail
                 </div>
                 <small class="text-muted">@h.CreatedAt.ToString("dd/MM HH:mm")</small>
             </li>
         }
     </ul>
 
-    @* Pagination *@
+    @* Pagination (optimized with ellipses) *@
     var totalPages = (int)Math.Ceiling((double)Model.RowCount / Model.PageSize);
     @if (totalPages > 1)
     {
-        <nav class="mt-3">
+        <nav class="mt-3" aria-label="Recent history pages">
             <ul class="pagination justify-content-center mb-0">
-                @for (int i = 1; i <= totalPages; i++)
-                {
-                    var active = i == Model.Page ? "active" : "";
-                    <li class="page-item @active"><a href="#" class="page-link history-page-link" data-page="@i">@i</a></li>
+                @{
+                    var prevPage = Model.Page > 1 ? Model.Page - 1 : 1;
+                    var nextPage = Model.Page < totalPages ? Model.Page + 1 : totalPages;
+
+                    // Build a compact page list:
+                    // Always show first and last page.
+                    // Show current page ±2.
+                    // Insert null as marker for ellipsis where pages are skipped.
+                    var pages = new List<int?>();
+                    pages.Add(1);
+
+                    var start = Math.Max(2, Model.Page - 2);
+                    var end = Math.Min(totalPages - 1, Model.Page + 2);
+
+                    if (start > 2)
+                    {
+                        pages.Add(null);
+                    }
+
+                    for (int p = start; p <= end; p++)
+                    {
+                        pages.Add(p);
+                    }
+
+                    if (end < totalPages - 1)
+                    {
+                        pages.Add(null);
+                    }
+
+                    if (totalPages > 1)
+                    {
+                        pages.Add(totalPages);
+                    }
                 }
+
+                <li class="page-item @(Model.Page == 1 ? "disabled" : "")">
+                    <a href="#" class="page-link history-page-link" data-page="@prevPage" aria-label="Previous">&lt;</a>
+                </li>
+
+                @foreach (var p in pages)
+                {
+                    if (p == null)
+                    {
+                        <li class="page-item disabled"><span class="page-link">…</span></li>
+                    }
+                    else
+                    {
+                        var isActive = p.Value == Model.Page ? "active" : "";
+                        <li class="page-item @isActive">
+                            <a href="#" class="page-link history-page-link" data-page="@p.Value">@p.Value</a>
+                        </li>
+                    }
+                }
+
+                <li class="page-item @(Model.Page == totalPages ? "disabled" : "")">
+                    <a href="#" class="page-link history-page-link" data-page="@nextPage" aria-label="Next">&gt;</a>
+                </li>
             </ul>
         </nav>
     }

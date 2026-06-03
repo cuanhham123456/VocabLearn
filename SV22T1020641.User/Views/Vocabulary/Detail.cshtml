@@ -1,7 +1,8 @@
-@model SV22T1020641.Models.Vocabulary.Vocabulary
+@model Vocabulary
 @{
     ViewData["Title"] = Model.Word;
-    var progress = ViewBag.Progress as SV22T1020641.Models.Learning.LearningProgress;
+    var progress = ViewBag.Progress as LearningProgress;
+    var userDifficultyText = ViewBag.UserDifficultyText as string;
 }
 
 <div class="row justify-content-center">
@@ -11,6 +12,14 @@
                 <h4 class="mb-0"><i class="fas fa-book"></i> @Model.Word</h4>
             </div>
             <div class="card-body">
+                @* Show user's explicit rating sentence when available *@
+                @if (!string.IsNullOrEmpty(userDifficultyText))
+                {
+                    <div class="mb-3 alert alert-secondary">
+                        @userDifficultyText
+                    </div>
+                }
+
                 <div class="text-center mb-4">
                     <h1 class="display-4">@Model.Word</h1>
                     <p class="lead text-muted">@Model.Pronunciation</p>

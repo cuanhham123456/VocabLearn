@@ -6,7 +6,7 @@ namespace SV22T1020641.Models.Learning
     public class Statistics
     {
         /// <summary>
-        /// Mã ngưới học
+        /// Mã người học
         /// </summary>
         public int CustomerID { get; set; }
 

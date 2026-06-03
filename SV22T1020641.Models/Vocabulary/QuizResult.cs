@@ -1,7 +1,7 @@
 namespace SV22T1020641.Models.Vocabulary
 {
     /// <summary>
-    /// Kết quả làm Quiz của ngưới học
+    /// Kết quả làm Quiz của người học
     /// </summary>
     public class QuizResult
     {
@@ -11,12 +11,12 @@ namespace SV22T1020641.Models.Vocabulary
         public int ResultID { get; set; }
 
         /// <summary>
-        /// Mã ngưới học
+        /// Mã người học
         /// </summary>
         public int CustomerID { get; set; }
 
         /// <summary>
-        /// Tên ngưới học (tính toán)
+        /// Tên người học (tính toán)
         /// </summary>
         public string? CustomerName { get; set; }
 

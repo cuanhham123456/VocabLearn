@@ -9,10 +9,9 @@ namespace SV22T1020641.Admin.Controllers
     /// <summary>
     /// Controller quản lý Quiz
     /// </summary>
+    [Authorize(Roles = $"{WebUserRoles.DataManager},{WebUserRoles.Administrator}")]
     public class QuizzesController : Controller
     {
-        [Authorize(Roles = $"{WebUserRoles.DataManager},{WebUserRoles.Administrator}")]
-
         public async Task<IActionResult> Index(int page = 1, string searchValue = "")
         {
             var input = new PaginationSearchInput
@@ -104,7 +103,7 @@ namespace SV22T1020641.Admin.Controllers
         {
             if (await QuizDataService.IsQuizUsedAsync(id))
             {
-                TempData["Error"] = "Không thể xóa câu hỏi này vì đã có ngưới làm!";
+                TempData["Error"] = "Không thể xóa câu hỏi này vì đã có người làm!";
                 return RedirectToAction("Index");
             }
 

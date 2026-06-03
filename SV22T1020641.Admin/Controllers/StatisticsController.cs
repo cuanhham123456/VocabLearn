@@ -7,10 +7,9 @@ namespace SV22T1020641.Admin.Controllers
     /// <summary>
     /// Controller thống kê
     /// </summary>
+    [Authorize(Roles = $"{WebUserRoles.DataManager},{WebUserRoles.Administrator}")]
     public class StatisticsController : Controller
     {
-        [Authorize(Roles = $"{WebUserRoles.DataManager},{WebUserRoles.Administrator}")]
-
         public async Task<IActionResult> Index()
         {
             var stats = await StatisticsDataService.GetAdminStatisticsAsync();

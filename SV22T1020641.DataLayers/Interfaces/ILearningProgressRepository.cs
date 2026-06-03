@@ -9,7 +9,7 @@ namespace SV22T1020641.DataLayers.Interfaces
     public interface ILearningProgressRepository
     {
         /// <summary>
-        /// Lấy danh sách tiến độ học tập của ngưới học
+        /// Lấy danh sách tiến độ học tập của người học
         /// </summary>
         /// <param name="customerId"></param>
         /// <param name="input"></param>

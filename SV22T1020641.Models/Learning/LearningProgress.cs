@@ -1,7 +1,7 @@
 namespace SV22T1020641.Models.Learning
 {
     /// <summary>
-    /// Tiến độ học tập của ngưới học
+    /// Tiến độ học tập của người học
     /// </summary>
     public class LearningProgress
     {
@@ -11,12 +11,12 @@ namespace SV22T1020641.Models.Learning
         public int ProgressID { get; set; }
 
         /// <summary>
-        /// Mã ngưới học
+        /// Mã người học
         /// </summary>
         public int CustomerID { get; set; }
 
         /// <summary>
-        /// Tên ngưới học (tính toán)
+        /// Tên người học (tính toán)
         /// </summary>
         public string? CustomerName { get; set; }
 
@@ -36,7 +36,7 @@ namespace SV22T1020641.Models.Learning
         public string? Meaning { get; set; }
 
         /// <summary>
-        /// Mức độ khó đánh dấu bởi ngưới học (1: Dễ, 2: Trung bình, 3: Khó)
+        /// Mức độ khó đánh dấu bởi người học (1: Dễ, 2: Trung bình, 3: Khó)
         /// </summary>
         public int DifficultyLevel { get; set; }
 

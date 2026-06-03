@@ -25,7 +25,7 @@ namespace SV22T1020641.DataLayers.SQLServer
         }
 
         /// <summary>
-        /// Lấy danh sách tiến độ của ngưới học
+        /// Lấy danh sách tiến độ của người học
         /// </summary>
         public async Task<PagedResult<LearningProgress>> ListByCustomerAsync(int customerId, PaginationSearchInput input)
         {
@@ -154,20 +154,46 @@ namespace SV22T1020641.DataLayers.SQLServer
 
         /// <summary>
         /// Đánh dấu mức độ khó
+        /// If a progress row does not exist for the customer + vocabulary, insert one.
         /// </summary>
         public async Task<bool> SetDifficultyAsync(int customerId, int vocabularyId, int difficultyLevel)
         {
             using var connection = OpenConnection();
 
-            string sql = @"
+            // Try update first
+            string updateSql = @"
                 UPDATE LearningProgress
                 SET DifficultyLevel = @difficultyLevel,
                     UpdatedAt = GETDATE()
                 WHERE CustomerID = @customerId AND VocabularyID = @vocabularyId
             ";
 
-            int rows = await connection.ExecuteAsync(sql, new { customerId, vocabularyId, difficultyLevel });
-            return rows > 0;
+            int rows = await connection.ExecuteAsync(updateSql, new { customerId, vocabularyId, difficultyLevel });
+
+            if (rows > 0)
+            {
+                return true;
+            }
+
+            // If no existing record, insert a new progress row with sensible defaults
+            string insertSql = @"
+                INSERT INTO LearningProgress
+                (CustomerID, VocabularyID, DifficultyLevel, ReviewCount, CorrectCount, WrongCount, LastReviewedAt, NextReviewAt, IsMastered, CreatedAt, UpdatedAt)
+                VALUES
+                (@customerId, @vocabularyId, @difficultyLevel, 0, 0, 0, NULL, NULL, 0, GETDATE(), GETDATE())
+            ";
+
+            try
+            {
+                int inserted = await connection.ExecuteAsync(insertSql, new { customerId, vocabularyId, difficultyLevel });
+                return inserted > 0;
+            }
+            catch
+            {
+                // If insert failed (e.g., race condition causing unique constraint), attempt update again
+                int finalRows = await connection.ExecuteAsync(updateSql, new { customerId, vocabularyId, difficultyLevel });
+                return finalRows > 0;
+            }
         }
 
         /// <summary>

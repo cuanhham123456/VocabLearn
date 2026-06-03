@@ -1242,11 +1242,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Test\\Kimi\\Real\\SV22T1020641.Models\\SV22T1020641.Models.csproj",
+      "projectUniqueName": "D:\\Test\\SV22T1020641\\SV22T1020641.Models\\SV22T1020641.Models.csproj",
       "projectName": "SV22T1020641.Models",
-      "projectPath": "D:\\Test\\Kimi\\Real\\SV22T1020641.Models\\SV22T1020641.Models.csproj",
+      "projectPath": "D:\\Test\\SV22T1020641\\SV22T1020641.Models\\SV22T1020641.Models.csproj",
       "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-      "outputPath": "D:\\Test\\Kimi\\Real\\SV22T1020641.Models\\obj\\",
+      "outputPath": "D:\\Test\\SV22T1020641\\SV22T1020641.Models\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

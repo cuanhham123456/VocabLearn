@@ -25,7 +25,7 @@ namespace SV22T1020641.BusinessLayers
         #region LearningProgress
 
         /// <summary>
-        /// Lấy danh sách tiến độ học tập của ngưới học.
+        /// Lấy danh sách tiến độ học tập của người học.
         /// </summary>
         public static async Task<PagedResult<LearningProgress>> ListProgressAsync(int customerID, PaginationSearchInput input)
         {
@@ -101,7 +101,7 @@ namespace SV22T1020641.BusinessLayers
         }
 
         /// <summary>
-        /// Lấy lịch sử học tập của ngưới học.
+        /// Lấy lịch sử học tập của người học.
         /// </summary>
         public static async Task<PagedResult<LearningHistory>> ListHistoryAsync(int customerID, PaginationSearchInput input)
         {

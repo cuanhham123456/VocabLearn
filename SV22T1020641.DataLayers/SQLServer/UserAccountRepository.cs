@@ -48,7 +48,7 @@ namespace SV22T1020641.DataLayers.SQLServer
         }
 
         /// <summary>
-        /// Kiểm tra đăng nhập cho khách hàng (Ngưới học)
+        /// Kiểm tra đăng nhập cho khách hàng (Người học)
         /// </summary>
         public async Task<UserAccount?> AuthorizeCustomerAsync(string userName, string password)
         {

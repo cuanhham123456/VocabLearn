@@ -7,10 +7,9 @@ namespace SV22T1020641.Admin.Controllers
     /// <summary>
     /// Controller trang chủ Admin
     /// </summary>
+    [Authorize(Roles = $"{WebUserRoles.DataManager},{WebUserRoles.Administrator}")]
     public class HomeController : Controller
     {
-        [Authorize(Roles = $"{WebUserRoles.DataManager},{WebUserRoles.Administrator}")]
-
         public async Task<IActionResult> Index()
         {
             var stats = await StatisticsDataService.GetAdminStatisticsAsync();

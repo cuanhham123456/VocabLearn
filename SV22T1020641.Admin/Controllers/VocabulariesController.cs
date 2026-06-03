@@ -9,10 +9,9 @@ namespace SV22T1020641.Admin.Controllers
     /// <summary>
     /// Controller quản lý từ vựng
     /// </summary>
+    [Authorize(Roles = $"{WebUserRoles.DataManager},{WebUserRoles.Administrator}")]
     public class VocabulariesController : Controller
     {
-        [Authorize(Roles = $"{WebUserRoles.DataManager},{WebUserRoles.Administrator}")]
-
         public async Task<IActionResult> Index(int page = 1, string searchValue = "", int categoryId = 0)
         {
             var categories = await VocabularyDataService.GetActiveCategoriesAsync();

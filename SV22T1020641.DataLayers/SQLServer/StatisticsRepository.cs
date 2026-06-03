@@ -40,7 +40,7 @@ namespace SV22T1020641.DataLayers.SQLServer
         }
 
         /// <summary>
-        /// Thống kê học tập của ngưới học
+        /// Thống kê học tập của người học
         /// </summary>
         public async Task<Statistics> GetCustomerStatisticsAsync(int customerId)
         {
@@ -205,7 +205,7 @@ namespace SV22T1020641.DataLayers.SQLServer
         }
 
         /// <summary>
-        /// Thống kê theo chủ đề của ngưới học
+        /// Thống kê theo chủ đề của người học
         /// </summary>
         public async Task<List<CategoryStatistics>> GetCategoryStatisticsAsync(int customerId)
         {

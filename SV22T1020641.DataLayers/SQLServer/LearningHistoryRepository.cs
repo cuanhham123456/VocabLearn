@@ -44,7 +44,7 @@ namespace SV22T1020641.DataLayers.SQLServer
         }
 
         /// <summary>
-        /// Lấy lịch sử của ngưới học
+        /// Lấy lịch sử của người học
         /// </summary>
         public async Task<PagedResult<LearningHistory>> ListByCustomerAsync(int customerId, PaginationSearchInput input)
         {

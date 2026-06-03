@@ -1,0 +1,21 @@
+﻿@model List<LearningHistory>
+
+@if (Model == null || !Model.Any())
+{
+    <p class="text-muted text-center">Chưa có hoạt động nào</p>
+}
+else
+{
+    <ul class="list-group list-group-flush">
+        @foreach (var h in Model)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <i class="fas @(h.ActivityType == "flashcard" ? "fa-clone text-primary" : h.ActivityType == "quiz" ? "fa-question-circle text-success" : "fa-star text-warning") me-2"></i>
+                    @h.Detail
+                </div>
+                <small class="text-muted">@h.CreatedAt.ToString("dd/MM HH:mm")</small>
+            </li>
+        }
+    </ul>
+}

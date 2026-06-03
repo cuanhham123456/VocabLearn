@@ -9,9 +9,9 @@ namespace SV22T1020641.Admin.Controllers
     /// <summary>
     /// Controller quản lý Flashcard
     /// </summary>
+    [Authorize(Roles = $"{WebUserRoles.DataManager},{WebUserRoles.Administrator}")]
     public class FlashcardsController : Controller
     {
-        [Authorize(Roles = $"{WebUserRoles.DataManager},{WebUserRoles.Administrator}")]
         public async Task<IActionResult> Index(int page = 1, string searchValue = "")
         {
             var input = new PaginationSearchInput

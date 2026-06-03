@@ -9,8 +9,9 @@ using SV22T1020641.Models.Partner;
 namespace SV22T1020641.User.Controllers
 {
     /// <summary>
-    /// Controller tài khoản ngưới học
+    /// Controller tài khoản người học
     /// </summary>
+    [Authorize]
     public class AccountController : Controller
     {
         private readonly UserAccountRepository userAccountDB;
@@ -138,6 +139,56 @@ namespace SV22T1020641.User.Controllers
 
             TempData["RegisterSuccess"] = "Đăng ký thành công! Vui lòng đăng nhập.";
             return RedirectToAction("Login");
+        }
+
+        public async Task<IActionResult> ChangePassword()
+        {
+            if (Request.Method == "POST")
+            {
+                var oldPassword = Request.Form["oldPassword"].ToString();
+                var newPassword = Request.Form["newPassword"].ToString();
+                var confirmPassword = Request.Form["confirmPassword"].ToString();
+                // Kiểm tra dữ liệu đầu vào
+                if (string.IsNullOrWhiteSpace(oldPassword))
+                    ModelState.AddModelError("oldPassword", "Vui lòng nhập mật khẩu cũ");
+
+                if (string.IsNullOrWhiteSpace(newPassword))
+                    ModelState.AddModelError("newPassword", "Vui lòng nhập mật khẩu mới");
+
+                if (string.IsNullOrWhiteSpace(confirmPassword))
+                    ModelState.AddModelError("confirmPassword", "Vui lòng nhập mật khẩu xác nhận");
+
+                if (newPassword != confirmPassword)
+                    ModelState.AddModelError("confirmPassword", "Mật khẩu xác nhận không khớp");
+                if (!ModelState.IsValid)
+                    return View();
+
+                // Lấy email của người dùng hiện tại từ thông tin đăng nhập
+                var email = User.GetUserData()?.Email ?? "";
+                if (string.IsNullOrWhiteSpace(email))
+                    return RedirectToAction("Login");
+
+                // Kiểm tra mật khẩu cũ
+                var customer = await SecurityDataService.AuthorizeCustomerAsync(email, CryptHelper.HashMD5(oldPassword));
+                if (customer == null)
+                {
+                    ModelState.AddModelError(nameof(oldPassword), "Mật khẩu cũ không đúng");
+                    return View();
+                }
+                // Cập nhật mật khẩu mới
+                var result = await SecurityDataService.ChangeCustomerPasswordAsync(email, CryptHelper.HashMD5(newPassword));
+                if (!result)
+                {
+                    ModelState.AddModelError("", "Không thể đổi mật khẩu");
+                    return View();
+                }
+
+                // Đăng xuất sau khi đổi mật khẩu
+                await HttpContext.SignOutAsync();
+                TempData["ChangePasswordSuccess"] = "Thay đổi mật khẩu thành công! Vui lòng đăng nhập lại.";
+                return RedirectToAction("Login");
+            }
+            return View();
         }
 
         public IActionResult Logout()

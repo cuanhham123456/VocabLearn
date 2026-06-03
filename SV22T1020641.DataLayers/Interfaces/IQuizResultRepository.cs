@@ -16,7 +16,7 @@ namespace SV22T1020641.DataLayers.Interfaces
         Task<int> AddAsync(QuizResult result);
 
         /// <summary>
-        /// Lấy lịch sử làm quiz của ngưới học
+        /// Lấy lịch sử làm quiz của người học
         /// </summary>
         /// <param name="customerId"></param>
         /// <param name="input"></param>
@@ -24,14 +24,14 @@ namespace SV22T1020641.DataLayers.Interfaces
         Task<PagedResult<QuizResult>> GetHistoryAsync(int customerId, PaginationSearchInput input);
 
         /// <summary>
-        /// Đếm số câu đúng của ngưới học
+        /// Đếm số câu đúng của người học
         /// </summary>
         /// <param name="customerId"></param>
         /// <returns></returns>
         Task<int> CountCorrectAsync(int customerId);
 
         /// <summary>
-        /// Đếm số câu sai của ngưới học
+        /// Đếm số câu sai của người học
         /// </summary>
         /// <param name="customerId"></param>
         /// <returns></returns>

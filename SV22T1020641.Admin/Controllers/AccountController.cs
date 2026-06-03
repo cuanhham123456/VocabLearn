@@ -11,6 +11,7 @@ namespace SV22T1020641.Admin.Controllers
     /// <summary>
     /// Controller quản lý tài khoản
     /// </summary>
+    [Authorize]
     public class AccountController : Controller
     {
         /// <summary>
@@ -139,6 +140,11 @@ namespace SV22T1020641.Admin.Controllers
                 return RedirectToAction("Login", "Account");
             }
 
+            return View();
+        }
+
+        public IActionResult AccessDenied()
+        {
             return View();
         }
     }

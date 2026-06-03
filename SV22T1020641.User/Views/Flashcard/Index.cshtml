@@ -7,7 +7,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h2><i class="fas fa-clone text-primary"></i> Học Flashcard</h2>
     <div>
-        <select id="categorySelect" class="form-select d-inline-block" style="width: 200px;" onchange="location.href='~/Flashcard/Index?categoryId='+this.value">
+        <select id="categorySelect" class="form-select d-inline-block" style="width: 200px;" onchange="location.href='?categoryId='+this.value">
             <option value="0">Tất cả chủ đề</option>
             @foreach (var cat in categories)
             {
@@ -111,7 +111,28 @@ else
                     'X-Requested-With': 'XMLHttpRequest'
                 },
                 success: function (res) {
-                    // optionally check res.success
+                    // Refresh progress / history partials if they are present on the current page
+                    if ($('#progress-list-container').length) {
+                        $.get('/Progress/ProgressList', { page: 1 }, function (html) {
+                            $('#progress-list-container').html(html);
+                        });
+                    }
+
+                    if ($('#recent-history-container').length) {
+                        $.get('/Progress/RecentHistory', { page: 1 }, function (html) {
+                            $('#recent-history-container').html(html);
+                        });
+                    }
+
+                    // If the SetMastered response includes aggregates, update any matching stats on-page
+                    if (res) {
+                        if (res.learnedCount !== undefined && $('#total-learned').length) {
+                            $('#total-learned').text(res.learnedCount);
+                        }
+                        if (res.masteredCount !== undefined && $('#total-mastered').length) {
+                            $('#total-mastered').text(res.masteredCount);
+                        }
+                    }
                 },
                 error: function (xhr) {
                     console.error('Failed to update mastered state', xhr.responseText);

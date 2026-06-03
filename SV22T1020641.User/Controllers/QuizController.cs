@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SV22T1020641.BusinessLayers;
 using SV22T1020641.Models.Learning;
@@ -8,6 +9,7 @@ namespace SV22T1020641.User.Controllers
     /// <summary>
     /// Controller làm Quiz trắc nghiệm
     /// </summary>
+    [Authorize]
     public class QuizController : BaseController
     {
         // System placeholder VocabularyID for quiz history entries

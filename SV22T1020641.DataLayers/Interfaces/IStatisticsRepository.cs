@@ -8,7 +8,7 @@ namespace SV22T1020641.DataLayers.Interfaces
     public interface IStatisticsRepository
     {
         /// <summary>
-        /// Lấy thống kê học tập của ngưới học
+        /// Lấy thống kê học tập của người học
         /// </summary>
         /// <param name="customerId"></param>
         /// <returns></returns>

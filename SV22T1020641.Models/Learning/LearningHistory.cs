@@ -1,7 +1,7 @@
 namespace SV22T1020641.Models.Learning
 {
     /// <summary>
-    /// Lịch sử học tập của ngưới học
+    /// Lịch sử học tập của người học
     /// </summary>
     public class LearningHistory
     {
@@ -11,12 +11,12 @@ namespace SV22T1020641.Models.Learning
         public int HistoryID { get; set; }
 
         /// <summary>
-        /// Mã ngưới học
+        /// Mã người học
         /// </summary>
         public int CustomerID { get; set; }
 
         /// <summary>
-        /// Tên ngưới học (tính toán)
+        /// Tên người học (tính toán)
         /// </summary>
         public string? CustomerName { get; set; }
 

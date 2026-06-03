@@ -8,7 +8,7 @@ using System.Data;
 namespace SV22T1020641.DataLayers.SQLServer
 {
     /// <summary>
-    /// Xử lý dữ liệu khách hàng (Ngưới học)
+    /// Xử lý dữ liệu khách hàng (Người học)
     /// </summary>
     public class CustomerRepository : ICustomerRepository
     {

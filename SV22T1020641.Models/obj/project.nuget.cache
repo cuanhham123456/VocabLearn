@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "HnJE627c32s=",
+  "dgSpecHash": "d/yHAV8aq8Q=",
   "success": true,
-  "projectFilePath": "D:\\Test\\Kimi\\Real\\SV22T1020641.Models\\SV22T1020641.Models.csproj",
+  "projectFilePath": "D:\\Test\\SV22T1020641\\SV22T1020641.Models\\SV22T1020641.Models.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Admin\\.nuget\\packages\\dapper\\2.1.79\\dapper.2.1.79.nupkg.sha512",
     "C:\\Users\\Admin\\.nuget\\packages\\microsoft.bcl.cryptography\\8.0.0\\microsoft.bcl.cryptography.8.0.0.nupkg.sha512",

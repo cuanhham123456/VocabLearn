@@ -6,7 +6,7 @@ namespace SV22T1020641.Models.Learning
     public class AdminDashboardStatistics
     {
         /// <summary>
-        /// Tổng số ngưới học
+        /// Tổng số người học
         /// </summary>
         public int TotalCustomers { get; set; }
 
@@ -46,7 +46,7 @@ namespace SV22T1020641.Models.Learning
         public double AverageCorrectRate { get; set; }
 
         /// <summary>
-        /// Số ngưới học mới trong tháng
+        /// Số người học mới trong tháng
         /// </summary>
         public int NewCustomersThisMonth { get; set; }
 

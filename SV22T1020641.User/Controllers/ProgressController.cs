@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SV22T1020641.BusinessLayers;
 using SV22T1020641.Models.Common;
@@ -8,6 +9,7 @@ namespace SV22T1020641.User.Controllers
     /// <summary>
     /// Controller theo dõi tiến độ học tập
     /// </summary>
+    [Authorize]
     public class ProgressController : BaseController
     {
         public async Task<IActionResult> Index(int page = 1)
@@ -24,7 +26,7 @@ namespace SV22T1020641.User.Controllers
             var categoryStats = await StatisticsDataService.GetCategoryStatisticsAsync(customerId);
             ViewBag.CategoryStatistics = categoryStats;
 
-            // Lịch sử học tập (paged, page 1, 10 per page)
+            // Lịch sử học tập (paged, page 1, 10 per page) - keep for paged UI
             var historyInput = new PaginationSearchInput
             {
                 Page = 1,
@@ -32,6 +34,10 @@ namespace SV22T1020641.User.Controllers
             };
             var recentHistoryPaged = await LearningDataService.ListHistoryAsync(customerId, historyInput);
             ViewBag.RecentHistoryPaged = recentHistoryPaged;
+
+            // Recent activities list (always visible, latest N items)
+            var recentList = await LearningDataService.GetRecentHistoryAsync(customerId, days: 7);
+            ViewBag.RecentHistoryList = recentList;
 
             // Tiến độ học tập (paged, use 10 per page)
             var input = new PaginationSearchInput
@@ -45,7 +51,7 @@ namespace SV22T1020641.User.Controllers
         }
 
         /// <summary>
-        /// Partial: Recent history (AJAX)
+        /// Partial: Recent history (AJAX paged)
         /// </summary>
         public async Task<IActionResult> RecentHistory(int page = 1)
         {
@@ -60,6 +66,19 @@ namespace SV22T1020641.User.Controllers
             };
             var historyPaged = await LearningDataService.ListHistoryAsync(customerId, input);
             return PartialView("_RecentHistory", historyPaged);
+        }
+
+        /// <summary>
+        /// Partial: Recent activities simple list (always visible) - returns latest N items
+        /// </summary>
+        public async Task<IActionResult> RecentActivities()
+        {
+            var customerId = CustomerId;
+            if (customerId == 0)
+                return RedirectToAction("Login", "Account");
+
+            var list = await LearningDataService.GetRecentHistoryAsync(customerId, days: 7);
+            return PartialView("_RecentHistorySimple", list);
         }
 
         /// <summary>

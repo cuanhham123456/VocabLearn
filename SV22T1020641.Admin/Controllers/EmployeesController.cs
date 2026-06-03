@@ -10,10 +10,9 @@ namespace SV22T1020641.Admin.Controllers
     /// <summary>
     /// Controller quản lý khách hàng
     /// </summary>
+    [Authorize(Roles = $"{WebUserRoles.Administrator}")]
     public class EmployeesController : Controller
     {
-        [Authorize(Roles = $"{WebUserRoles.Administrator}")]
-
         public async Task<IActionResult> Index(int page = 1, string searchValue = "")
         {
             var input = new PaginationSearchInput

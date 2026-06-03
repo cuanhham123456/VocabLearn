@@ -1,7 +1,7 @@
 namespace SV22T1020641.Models.Partner
 {
     /// <summary>
-    /// Khách hàng (Ngưới học)
+    /// Khách hàng (Người học)
     /// </summary>
     public class Customer
     {
