@@ -97,5 +97,54 @@ namespace SV22T1020641.Admin.Controllers
 
             return RedirectToAction("Index");
         }
+
+        public async Task<IActionResult> ChangePassword(int id)
+        {
+            if (Request.Method == "POST")
+            {
+                var newPassword = Request.Form["newPassword"].ToString();
+                var confirmPassword = Request.Form["confirmPassword"].ToString();
+
+                var modelPost = await PartnerDataService.GetCustomerAsync(id);
+                if (modelPost == null)
+                {
+                    return RedirectToAction("Index");
+                }
+                // Kiểm tra dữ liệu đầu vào
+                if (string.IsNullOrWhiteSpace(newPassword))
+                {
+                    ModelState.AddModelError(nameof(newPassword), "Vui lòng nhập mật khẩu mới");
+                }
+
+                if (string.IsNullOrWhiteSpace(confirmPassword))
+                {
+                    ModelState.AddModelError(nameof(confirmPassword), "Vui lòng nhập lại mật khẩu mới");
+                }
+
+                if (newPassword != confirmPassword)
+                {
+                    ModelState.AddModelError(nameof(confirmPassword), "Xác nhận mật khẩu không khớp");
+                }
+
+                if (!ModelState.IsValid)
+                {
+                    return View(modelPost);
+                }
+
+                string hashedPassword = CryptHelper.HashMD5(newPassword);
+
+                await SecurityDataService.ChangeCustomerPasswordAsync(modelPost.Email, hashedPassword);
+
+                return RedirectToAction("Index");
+            }
+
+            var model = await PartnerDataService.GetCustomerAsync(id);
+            if (model == null)
+            {
+                return RedirectToAction("Index");
+            }
+
+            return View(model);
+        }
     }
 }

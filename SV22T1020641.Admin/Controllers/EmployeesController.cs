@@ -97,5 +97,90 @@ namespace SV22T1020641.Admin.Controllers
                 TempData["Error"] = "Xóa nhân viên thất bại!";
             return RedirectToAction("Index");
         }
+
+        public async Task<IActionResult> ChangeRole(int id)
+        {
+            if (Request.Method == "POST")
+            {
+                var roles = Request.Form["roles"]
+                    .Where(x => !string.IsNullOrWhiteSpace(x))
+                    .Select(x => x!.Trim().ToLower())
+                    .ToList();
+
+                var modelPost = await CommonDataService.GetEmployeeAsync(id);
+                if (modelPost == null)
+                {
+                    return RedirectToAction("Index");
+                }
+
+                await SecurityDataService.UpdateEmployeeRoleAsync(modelPost.Email, roles);
+
+                return RedirectToAction("Index");
+            }
+
+            var model = await CommonDataService.GetEmployeeAsync(id);
+            if (model == null)
+            {
+                return RedirectToAction("Index");
+            }
+
+            var userAccount = await SecurityDataService.GetEmployeeByEmailAsync(model.Email);
+
+            ViewBag.Roles = userAccount?.RoleNames?
+                .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                .Select(x => x.Trim().ToLower())
+                .ToList() ?? new List<string>();
+
+            return View(model);
+        }
+
+        public async Task<IActionResult> ChangePassword(int id)
+        {
+            if (Request.Method == "POST")
+            {
+                var newPassword = Request.Form["newPassword"].ToString();
+                var confirmPassword = Request.Form["confirmPassword"].ToString();
+
+                var modelPost = await CommonDataService.GetEmployeeAsync(id);
+                if (modelPost == null)
+                {
+                    return RedirectToAction("Index");
+                }
+                // Kiểm tra dữ liệu đầu vào
+                if (string.IsNullOrWhiteSpace(newPassword))
+                {
+                    ModelState.AddModelError(nameof(newPassword), "Vui lòng nhập mật khẩu mới");
+                }
+
+                if (string.IsNullOrWhiteSpace(confirmPassword))
+                {
+                    ModelState.AddModelError(nameof(confirmPassword), "Vui lòng nhập lại mật khẩu mới");
+                }
+
+                if (newPassword != confirmPassword)
+                {
+                    ModelState.AddModelError(nameof(confirmPassword), "Xác nhận mật khẩu không khớp");
+                }
+
+                if (!ModelState.IsValid)
+                {
+                    return View(modelPost);
+                }
+
+                string hashedPassword = CryptHelper.HashMD5(newPassword);
+
+                await SecurityDataService.ChangeEmployeePasswordAsync(modelPost.Email, hashedPassword);
+
+                return RedirectToAction("Index");
+            }
+
+            var model = await CommonDataService.GetEmployeeAsync(id);
+            if (model == null)
+            {
+                return RedirectToAction("Index");
+            }
+
+            return View(model);
+        }
     }
 }

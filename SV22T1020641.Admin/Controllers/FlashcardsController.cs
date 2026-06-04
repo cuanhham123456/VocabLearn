@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using SV22T1020641.BusinessLayers;
 using SV22T1020641.Models.Common;
 using SV22T1020641.Models.Vocabulary;
+using System.Linq;
 
 namespace SV22T1020641.Admin.Controllers
 {
@@ -57,12 +58,13 @@ namespace SV22T1020641.Admin.Controllers
             var flashcardPaged = await FlashcardDataService.ListFlashcardsAsync(flashcardInput);
             var usedVocabularyIds = new HashSet<int>(flashcardPaged.DataItems?.Select(f => f.VocabularyID) ?? Enumerable.Empty<int>());
 
-            // Nếu tạo mới: chỉ show các từ chưa có flashcard.
+            // Nếu tạo mới: show tất cả từ vựng (để dễ chọn), nếu muốn vẫn giữ logic loại bỏ từ đã có flashcard
             // Nếu chỉnh sửa: cho phép các từ chưa có flashcard + từ đang được chọn trong flashcard hiện tại.
             List<Vocabulary> availableVocabularies;
             if (model.FlashcardID == 0)
             {
-                availableVocabularies = allVocabularies.Where(v => !usedVocabularyIds.Contains(v.VocabularyID)).ToList();
+                // Show all vocabularies when adding new flashcard so dropdown is not empty.
+                availableVocabularies = allVocabularies;
             }
             else
             {
@@ -79,15 +81,20 @@ namespace SV22T1020641.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> Save(Flashcard data)
         {
+            // Validate inputs and accumulate errors, then repopulate ViewBags if we need to redisplay Edit.
             if (data.VocabularyID == 0)
             {
                 ModelState.AddModelError(nameof(data.VocabularyID), "Vui lòng chọn từ vựng");
-                return View("Edit", data);
             }
 
             if (string.IsNullOrWhiteSpace(data.FrontContent))
             {
                 ModelState.AddModelError(nameof(data.FrontContent), "Nội dung mặt trước không được để trống");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                await PopulateEditViewBagsAsync(data);
                 return View("Edit", data);
             }
 
@@ -115,6 +122,44 @@ namespace SV22T1020641.Admin.Controllers
                 TempData["Error"] = "Xóa flashcard thất bại!";
 
             return RedirectToAction("Index");
+        }
+
+        // Helper: populate ViewBag.Categories and ViewBag.Vocabularies like in GET Edit
+        private async Task PopulateEditViewBagsAsync(Flashcard model)
+        {
+            var vocabCategories = await VocabularyDataService.GetActiveCategoriesAsync();
+            ViewBag.Categories = vocabCategories;
+
+            var vocabInput = new PaginationSearchInput
+            {
+                Page = 1,
+                PageSize = 0
+            };
+            var vocabPaged = await VocabularyDataService.ListVocabulariesAsync(vocabInput);
+            var allVocabularies = vocabPaged.DataItems ?? new List<Vocabulary>();
+
+            var flashcardInput = new PaginationSearchInput
+            {
+                Page = 1,
+                PageSize = 0
+            };
+            var flashcardPaged = await FlashcardDataService.ListFlashcardsAsync(flashcardInput);
+            var usedVocabularyIds = new HashSet<int>(flashcardPaged.DataItems?.Select(f => f.VocabularyID) ?? Enumerable.Empty<int>());
+
+            List<Vocabulary> availableVocabularies;
+            if (model == null || model.FlashcardID == 0)
+            {
+                // Show all vocabularies when redisplaying the form after validation error on Add
+                availableVocabularies = allVocabularies;
+            }
+            else
+            {
+                availableVocabularies = allVocabularies
+                    .Where(v => !usedVocabularyIds.Contains(v.VocabularyID) || v.VocabularyID == model.VocabularyID)
+                    .ToList();
+            }
+
+            ViewBag.Vocabularies = availableVocabularies;
         }
     }
 }

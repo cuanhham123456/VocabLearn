@@ -3,7 +3,37 @@
   "WorkspaceRootPath": "D:\\Test\\SV22T1020641\\SV22T1020641\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F290B81C-427A-4559-8B6B-1A9E514C5253}|..\\SV22T1020641.User\\SV22T1020641.User.csproj|d:\\test\\sv22t1020641\\sv22t1020641.user\\views\\progress\\_recenthistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{FB9F5015-ACB0-4523-BAEA-4C1B398987D6}|..\\SV22T1020641.Admin\\SV22T1020641.Admin.csproj|d:\\test\\sv22t1020641\\sv22t1020641.admin\\views\\customers\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB9F5015-ACB0-4523-BAEA-4C1B398987D6}|..\\SV22T1020641.Admin\\SV22T1020641.Admin.csproj|d:\\test\\sv22t1020641\\sv22t1020641.admin\\views\\customers\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB9F5015-ACB0-4523-BAEA-4C1B398987D6}|..\\SV22T1020641.Admin\\SV22T1020641.Admin.csproj|d:\\test\\sv22t1020641\\sv22t1020641.admin\\views\\employees\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB9F5015-ACB0-4523-BAEA-4C1B398987D6}|..\\SV22T1020641.Admin\\SV22T1020641.Admin.csproj|d:\\test\\sv22t1020641\\sv22t1020641.admin\\controllers\\customerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB9F5015-ACB0-4523-BAEA-4C1B398987D6}|..\\SV22T1020641.Admin\\SV22T1020641.Admin.csproj|d:\\test\\sv22t1020641\\sv22t1020641.admin\\views\\employees\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB9F5015-ACB0-4523-BAEA-4C1B398987D6}|..\\SV22T1020641.Admin\\SV22T1020641.Admin.csproj|d:\\test\\sv22t1020641\\sv22t1020641.admin\\views\\employees\\changerole.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB9F5015-ACB0-4523-BAEA-4C1B398987D6}|..\\SV22T1020641.Admin\\SV22T1020641.Admin.csproj|d:\\test\\sv22t1020641\\sv22t1020641.admin\\controllers\\employeescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB9F5015-ACB0-4523-BAEA-4C1B398987D6}|..\\SV22T1020641.Admin\\SV22T1020641.Admin.csproj|d:\\test\\sv22t1020641\\sv22t1020641.admin\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB9F5015-ACB0-4523-BAEA-4C1B398987D6}|..\\SV22T1020641.Admin\\SV22T1020641.Admin.csproj|d:\\test\\sv22t1020641\\sv22t1020641.admin\\views\\flashcards\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB9F5015-ACB0-4523-BAEA-4C1B398987D6}|..\\SV22T1020641.Admin\\SV22T1020641.Admin.csproj|d:\\test\\sv22t1020641\\sv22t1020641.admin\\controllers\\flashcardscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB9F5015-ACB0-4523-BAEA-4C1B398987D6}|..\\SV22T1020641.Admin\\SV22T1020641.Admin.csproj|d:\\test\\sv22t1020641\\sv22t1020641.admin\\controllers\\vocabularycategoriescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,14 +60,144 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "_RecentHistory.cshtml",
-              "DocumentMoniker": "D:\\Test\\SV22T1020641\\SV22T1020641.User\\Views\\Progress\\_RecentHistory.cshtml",
-              "RelativeDocumentMoniker": "..\\SV22T1020641.User\\Views\\Progress\\_RecentHistory.cshtml",
-              "ToolTip": "D:\\Test\\SV22T1020641\\SV22T1020641.User\\Views\\Progress\\_RecentHistory.cshtml",
-              "RelativeToolTip": "..\\SV22T1020641.User\\Views\\Progress\\_RecentHistory.cshtml",
-              "ViewState": "AgIAAEkAAAAAAAAAAAAlwF8AAAAVAAAAAAAAAA==",
+              "Title": "ChangePassword.cshtml",
+              "DocumentMoniker": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Views\\Customers\\ChangePassword.cshtml",
+              "RelativeDocumentMoniker": "..\\SV22T1020641.Admin\\Views\\Customers\\ChangePassword.cshtml",
+              "ToolTip": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Views\\Customers\\ChangePassword.cshtml",
+              "RelativeToolTip": "..\\SV22T1020641.Admin\\Views\\Customers\\ChangePassword.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-03T08:14:29.26Z",
+              "WhenOpened": "2026-06-04T03:48:07.33Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Views\\Customers\\Index.cshtml",
+              "RelativeDocumentMoniker": "..\\SV22T1020641.Admin\\Views\\Customers\\Index.cshtml",
+              "ToolTip": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Views\\Customers\\Index.cshtml",
+              "RelativeToolTip": "..\\SV22T1020641.Admin\\Views\\Customers\\Index.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAADgAAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T03:44:48.195Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ChangePassword.cshtml",
+              "DocumentMoniker": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Views\\Employees\\ChangePassword.cshtml",
+              "RelativeDocumentMoniker": "..\\SV22T1020641.Admin\\Views\\Employees\\ChangePassword.cshtml",
+              "ToolTip": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Views\\Employees\\ChangePassword.cshtml",
+              "RelativeToolTip": "..\\SV22T1020641.Admin\\Views\\Employees\\ChangePassword.cshtml",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAADQAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T03:43:38.832Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "..\\SV22T1020641.Admin\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "..\\SV22T1020641.Admin\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAACYAAAAAAAAAAADwv1oAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T03:30:35.905Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "EmployeesController.cs",
+              "DocumentMoniker": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Controllers\\EmployeesController.cs",
+              "RelativeDocumentMoniker": "..\\SV22T1020641.Admin\\Controllers\\EmployeesController.cs",
+              "ToolTip": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Controllers\\EmployeesController.cs",
+              "RelativeToolTip": "..\\SV22T1020641.Admin\\Controllers\\EmployeesController.cs",
+              "ViewState": "AgIAAHsAAAAAAAAAAAAAAJsAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T03:28:18.838Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Views\\Employees\\Index.cshtml",
+              "RelativeDocumentMoniker": "..\\SV22T1020641.Admin\\Views\\Employees\\Index.cshtml",
+              "ToolTip": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Views\\Employees\\Index.cshtml",
+              "RelativeToolTip": "..\\SV22T1020641.Admin\\Views\\Employees\\Index.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAADgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T03:25:20.624Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ChangeRole.cshtml",
+              "DocumentMoniker": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Views\\Employees\\ChangeRole.cshtml",
+              "RelativeDocumentMoniker": "..\\SV22T1020641.Admin\\Views\\Employees\\ChangeRole.cshtml",
+              "ToolTip": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Views\\Employees\\ChangeRole.cshtml",
+              "RelativeToolTip": "..\\SV22T1020641.Admin\\Views\\Employees\\ChangeRole.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABwAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T03:24:38.511Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CustomersController.cs",
+              "DocumentMoniker": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Controllers\\CustomersController.cs",
+              "RelativeDocumentMoniker": "..\\SV22T1020641.Admin\\Controllers\\CustomersController.cs",
+              "ToolTip": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Controllers\\CustomersController.cs",
+              "RelativeToolTip": "..\\SV22T1020641.Admin\\Controllers\\CustomersController.cs",
+              "ViewState": "AgIAAFMAAAAAAAAAAADwv5MAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T03:23:30.426Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "VocabularyCategoriesController.cs",
+              "DocumentMoniker": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Controllers\\VocabularyCategoriesController.cs",
+              "RelativeDocumentMoniker": "..\\SV22T1020641.Admin\\Controllers\\VocabularyCategoriesController.cs",
+              "ToolTip": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Controllers\\VocabularyCategoriesController.cs",
+              "RelativeToolTip": "..\\SV22T1020641.Admin\\Controllers\\VocabularyCategoriesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T03:18:34.335Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "FlashcardsController.cs",
+              "DocumentMoniker": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Controllers\\FlashcardsController.cs",
+              "RelativeDocumentMoniker": "..\\SV22T1020641.Admin\\Controllers\\FlashcardsController.cs",
+              "ToolTip": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Controllers\\FlashcardsController.cs",
+              "RelativeToolTip": "..\\SV22T1020641.Admin\\Controllers\\FlashcardsController.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAqwCIAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T03:13:58.446Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Views\\Flashcards\\Edit.cshtml",
+              "RelativeDocumentMoniker": "..\\SV22T1020641.Admin\\Views\\Flashcards\\Edit.cshtml",
+              "ToolTip": "D:\\Test\\SV22T1020641\\SV22T1020641.Admin\\Views\\Flashcards\\Edit.cshtml",
+              "RelativeToolTip": "..\\SV22T1020641.Admin\\Views\\Flashcards\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T03:13:52.6Z",
               "EditorCaption": ""
             }
           ]

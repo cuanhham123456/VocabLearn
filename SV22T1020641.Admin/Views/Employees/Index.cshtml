@@ -27,7 +27,7 @@
                 <th>Email</th>
                 <th>Điện thoại</th>
                 <th>Trạng thái</th>
-                <th style="width: 180px;">Thao tác</th>
+                <th style="width: 240px;">Thao tác</th>
             </tr>
         </thead>
         <tbody>
@@ -48,8 +48,14 @@
                         }
                     </td>
                     <td>
-                        <a href="/Employees/Edit/@item.EmployeeID" class="btn btn-sm btn-warning" title="Sửa">
+                        <a href="~/Employees/Edit/@item.EmployeeID" class="btn btn-sm btn-warning" title="Sửa">
                             <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="~/Employees/ChangeRole/@item.EmployeeID" class="btn btn-sm btn-info" title="Cấp quyền">
+                            <i class="fas fa-shield-alt"></i>
+                        </a>
+                        <a href="~/Employees/ChangePassword/@item.EmployeeID" class="btn btn-sm btn-warning" title="Đổi mật khẩu">
+                            <i class="fas fa-key"></i>
                         </a>
                         <form method="post" action="/Employees/ToggleLock" class="d-inline">
                             <input type="hidden" name="id" value="@item.EmployeeID" />

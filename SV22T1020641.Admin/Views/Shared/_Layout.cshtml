@@ -86,6 +86,15 @@
                         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                     </div>
                 }
+
+                @* Render optional page toolbar section if defined by the view *@
+                @if (IsSectionDefined("PageToolBar"))
+                {
+                    <div class="mb-3">
+                        @RenderSection("PageToolBar", required: false)
+                    </div>
+                }
+
                 @RenderBody()
             </div>
         </div>
